@@ -115,8 +115,8 @@ int32_t __fastcall CompareWideStringsNNoCase(const UnicodeChar * pwszText1, cons
     return wUpper1.wChar > wUpper2.wChar;
 }
 
-uint16_t * __thiscall FindWideChar(uint16_t * pThis, uint16_t wCharToFind) {
-    while (*pThis && *pThis != wCharToFind) {
+uint16_t * __thiscall FindWideChar(uint16_t * pThis, UnicodeChar wCharToFind) {
+    while (*pThis && *pThis != wCharToFind.wChar) {
       pThis++;
     }
 

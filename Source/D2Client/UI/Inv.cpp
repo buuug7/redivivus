@@ -33,6 +33,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Win/D2Win.h"
 #include "Source/D2gfx/D2gfx.public.h"
 #include "Source/globals/globals.h"
@@ -6034,16 +6035,8 @@ void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimS
 }
 
 void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
-    // codegen-chosen: the character to find passed as a two-byte record, as the original's string
-    // class passes it: a word stored into a dword slot and pushed whole
-    struct WideCharArg {
-      uint16_t wChar;
-    };
-    union FindWideCharFn {
-      uint16_t* (__thiscall *pfnWord)(uint16_t*, uint16_t);
-      uint16_t* (__thiscall *pfnRecord)(uint16_t*, WideCharArg);
-    } tFind;
-    tFind.pfnWord = &D2Lang::Unicode::UNISYS::FindWideChar;
+    // codegen-chosen: the character to find passed as the original's 2-byte wide character class
+    // by value, so it sits in the argument slot and the callee pops it.
     if (wszFormat) {
       int nTotalArgs;
       uint16_t awszArgs[10][200];
@@ -6064,27 +6057,27 @@ void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
       uint16_t* pwSource;
       uint16_t* pwColon;
       {
-        WideCharArg tColon;
+        UnicodeChar tColon;
         tColon.wChar = L':';
-        pwColon = tFind.pfnRecord(wszFormat, tColon);
+        pwColon = D2Lang::Unicode::UNISYS::FindWideChar(wszFormat, tColon);
       }
       if (pwColon) {
         uint16_t wszMsToken[5] = { L'[', L'm', L's', L']', 0 };
         int nArgIdxA = -1;
         uint16_t* pwMark;
         {
-          WideCharArg tMark;
+          UnicodeChar tMark;
           tMark.wChar = L'a';
-          pwMark = tFind.pfnRecord(wszFormat, tMark);
+          pwMark = D2Lang::Unicode::UNISYS::FindWideChar(wszFormat, tMark);
         }
         if (pwMark && pwMark < pwColon) {
           nArgIdxA = pwMark[1] - L'0';
         }
         int nArgIdxN = -1;
         {
-          WideCharArg tMark;
+          UnicodeChar tMark;
           tMark.wChar = L'n';
-          pwMark = tFind.pfnRecord(wszFormat, tMark);
+          pwMark = D2Lang::Unicode::UNISYS::FindWideChar(wszFormat, tMark);
         }
         if (pwMark && pwMark < pwColon) {
           nArgIdxN = pwMark[1] - L'0';

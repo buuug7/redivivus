@@ -37,7 +37,7 @@ int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszT
 int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
 int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
 int32_t __fastcall CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars);
-uint16_t * __thiscall FindWideChar(uint16_t * pThis, uint16_t wCharToFind);
+uint16_t * __thiscall FindWideChar(uint16_t * pThis, UnicodeChar wCharToFind);
 uint16_t * __fastcall toUnicode(uint16_t * wszText1, uint16_t * wszText2);
 uint16_t * __fastcall AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars);
 uint16_t * __fastcall strncpy(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe);
